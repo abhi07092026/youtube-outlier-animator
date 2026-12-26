@@ -1,0 +1,46 @@
+{
+  "title": "Can I Use It? Asking Before We Borrow",
+  "description": "A gentle animated lesson about asking before borrowing and respecting another person's answer.",
+  "learning_goal": "Practice asking before borrowing and responding kindly to the answer.",
+  "caregiver_note": "Practice with a familiar toy: take turns asking, listening, and choosing another activity when needed.",
+  "age_band": "4-6",
+  "needs_fact_check": true,
+  "scenes": [
+    {
+      "narration": "Milo sees a bright red block that belongs to a friend.",
+      "on_screen": "Milo spots a block",
+      "visual": "Two original animal characters and a bright block",
+      "interaction": "What could Milo do before picking it up?"
+    },
+    {
+      "narration": "Milo pauses and asks, may I use the red block, please?",
+      "on_screen": "Ask first",
+      "visual": "Milo points to the block and asks with a friendly expression",
+      "interaction": "Practice asking, may I use it, please?"
+    },
+    {
+      "narration": "His friend says, I am using it right now.",
+      "on_screen": "Listen to the answer",
+      "visual": "The friend continues building a small tower",
+      "interaction": "Can you show listening eyes and a quiet pause?"
+    },
+    {
+      "narration": "Milo says, okay, I can choose another block while I wait.",
+      "on_screen": "Choose another way",
+      "visual": "Milo picks a blue block from a shared basket",
+      "interaction": "Which other toy could Milo choose?"
+    },
+    {
+      "narration": "When his friend is finished, the friend offers the red block. Milo says thank you.",
+      "on_screen": "Take turns",
+      "visual": "The characters pass the block gently",
+      "interaction": "What kind words can we use when someone shares?"
+    },
+    {
+      "narration": "Ask first, listen kindly, and remember that people can say no.",
+      "on_screen": "Ask. Listen. Be kind.",
+      "visual": "Both characters build their own colorful towers together",
+      "interaction": "Try asking before borrowing with a trusted grown-up."
+    }
+  ]
+}
