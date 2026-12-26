@@ -57,7 +57,7 @@ class ArtTests(unittest.TestCase):
             tempfile.TemporaryDirectory() as folder,
             patch(module + "_require_executable", side_effect=lambda name: name),
             patch(module + "draw_frames"),
-            patch(module + "_synthesize") as speak,
+            patch(module + "synthesize") as speak,
             patch(module + "_audio_duration", side_effect=[4.0, 2.0]),
             patch(module + "subprocess.run") as run,
         ):

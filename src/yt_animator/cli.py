@@ -59,7 +59,7 @@ def build_parser() -> argparse.ArgumentParser:
     render = commands.add_parser("render", help="Render a reviewed script draft to MP4.")
     render.add_argument("--input", type=Path, default=Path("output/draft.json"))
     render.add_argument("--output", type=Path, default=Path("output/video.mp4"))
-    render.add_argument("--voice", default=None, help="espeak voice name.")
+    render.add_argument("--voice", default=None, help="Kokoro (af_heart) or espeak (en-us) voice; auto picks the best installed.")
     render.add_argument(
         "--pause",
         type=float,
@@ -125,7 +125,7 @@ def main() -> None:
             print(f"Saved original script draft to {args.output}; fact-check before publishing.")
         elif args.command == "render":
             draft = json.loads(args.input.read_text(encoding="utf-8"))
-            voice = args.voice or os.getenv("TTS_VOICE", "en-us")
+            voice = args.voice or os.getenv("TTS_VOICE", "auto")
             render_video(draft=draft, output_path=args.output, voice=voice, pause=args.pause)
             print(f"Rendered video to {args.output}")
     except (KeyError, ValueError, RuntimeError, OSError, json.JSONDecodeError) as error:

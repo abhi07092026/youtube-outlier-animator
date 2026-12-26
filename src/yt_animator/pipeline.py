@@ -14,6 +14,7 @@ from pathlib import Path
 from typing import Any
 
 from yt_animator.art import FPS, draw_frames, validate_art
+from yt_animator.speech import resolve_voice, synthesize
 
 
 def _youtube_client(api_key: str) -> Any:
@@ -404,10 +405,6 @@ def write_json(path: Path, data: Any) -> None:
 def _require_executable(name: str) -> str:
     path = shutil.which(name)
     if not path:
-        if name in ("espeak-ng", "espeak"):
-            raise RuntimeError(
-                "Offline narration requires espeak-ng (recommended) or espeak on PATH."
-            )
         raise RuntimeError(f"{name} is required; install it and ensure it is on PATH.")
     return path
 
@@ -494,18 +491,6 @@ def _draw_scene(scene: dict[str, str], index: int, total: int, image_path: Path)
     image.save(image_path, format="PNG")
 
 
-def _synthesize(text: str, voice: str, path: Path) -> None:
-    synthesizer = shutil.which("espeak-ng") or shutil.which("espeak")
-    if not synthesizer:
-        _require_executable("espeak-ng")
-    subprocess.run(
-        [synthesizer, "-v", voice, "-w", str(path), text],
-        check=True,
-        capture_output=True,
-        text=True,
-    )
-
-
 def _audio_duration(ffprobe: str, path: Path) -> float:
     result = subprocess.run(
         [
@@ -542,6 +527,7 @@ def render_video(
     _validate_draft(draft)
     if not 0 <= pause <= 30:
         raise ValueError("Pause must be between 0 and 30 seconds.")
+    voice = resolve_voice(voice)
     ffmpeg = _require_executable("ffmpeg")
     ffprobe = _require_executable("ffprobe")
 
@@ -570,8 +556,8 @@ def render_video(
                     "zoompan=z='min(zoom+0.0007,1.08)':d=1:s=1920x1080:fps=30,"
                     "setsar=1,format=yuv420p"
                 )
-            _synthesize(scene["narration"], voice, audio_path)
-            _synthesize(f"Try it! {scene['interaction'].strip()}", voice, prompt_path)
+            synthesize(scene["narration"], voice, audio_path)
+            synthesize(f"Try it! {scene['interaction'].strip()}", voice, prompt_path)
             duration = (
                 _audio_duration(ffprobe, audio_path)
                 + PROMPT_GAP

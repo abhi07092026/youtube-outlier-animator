@@ -94,6 +94,22 @@ The input can be one item from `outliers.json`, for example:
 }
 ```
 
+## Natural voice
+
+Narration uses the Kokoro voice `af_heart` when it is installed, and falls back
+to espeak otherwise. Kokoro is free, runs offline, and its model and voices are
+Apache 2.0 licensed. To install it:
+
+1. `python -m pip install -e ".[natural-voice]"`
+2. Download `kokoro-v1.0.onnx` (326 MB) and `voices-v1.0.bin` (28 MB) from the
+   [kokoro-onnx releases](https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.1)
+   into `models/kokoro/`. Git ignores this folder.
+
+Run commands from the project folder so the voice files are found. Choose
+another voice with `--voice bf_emma`, or use `--voice en-us` for espeak. See the
+[voice list](https://huggingface.co/hexgrad/Kokoro-82M/blob/main/VOICES.md).
+Japanese and Mandarin voices are not supported.
+
 ## Illustrated scenes
 
 Drafts made by `generate` have no `art` blocks, so they render as text cards.
