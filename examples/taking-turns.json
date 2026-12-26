@@ -1,0 +1,272 @@
+{
+  "title": "One Watering Can, Two Gardeners",
+  "description": "Pip and Lulu both want the only watering can. A gentle story about sharing by taking turns.",
+  "learning_goal": "Practice sharing one item by taking turns: my turn, then your turn.",
+  "caregiver_note": "Pick one item to share, such as a spoon while cooking or a ball. Count to five together, swap, and say: my turn, then your turn. Waiting is hard, so keep turns short and notice the effort. Children do not have to share everything; a special toy can be put away before friends visit.",
+  "age_band": "4-6",
+  "needs_fact_check": true,
+  "scenes": [
+    {
+      "narration": "Pip the squirrel and Lulu the turtle planted a tiny sunflower seed. Now the seed needs a drink!",
+      "on_screen": "A thirsty little seed",
+      "visual": "A squirrel and a turtle kneel beside a small mound of soil in a sunny garden",
+      "interaction": "Can you wiggle your fingers like falling water?",
+      "art": {
+        "background": "garden",
+        "items": [
+          {
+            "type": "soil",
+            "x": 960,
+            "y": 835,
+            "seed": true
+          },
+          {
+            "type": "squirrel",
+            "x": 590,
+            "y": 835,
+            "scale": 1.3,
+            "facing": "right",
+            "pose": "reach"
+          },
+          {
+            "type": "turtle",
+            "x": 1330,
+            "y": 835,
+            "scale": 1.3,
+            "facing": "left",
+            "pose": "rest"
+          }
+        ]
+      }
+    },
+    {
+      "narration": "But there is only one watering can. I want it, says Pip. I want it too, says Lulu.",
+      "on_screen": "One can, two friends",
+      "visual": "Both friends look at one yellow watering can between them",
+      "interaction": "How could two friends use one watering can?",
+      "art": {
+        "background": "garden",
+        "items": [
+          {
+            "type": "squirrel",
+            "x": 590,
+            "y": 835,
+            "scale": 1.3,
+            "facing": "right",
+            "pose": "reach"
+          },
+          {
+            "type": "turtle",
+            "x": 1330,
+            "y": 835,
+            "scale": 1.3,
+            "facing": "left",
+            "pose": "reach"
+          },
+          {
+            "type": "watering_can",
+            "x": 950,
+            "y": 835,
+            "scale": 1.3
+          }
+        ]
+      }
+    },
+    {
+      "narration": "Pip takes a slow breath. I have an idea. We can share! My turn, then your turn.",
+      "on_screen": "My turn, then your turn",
+      "visual": "Pip points to himself, then holds an open paw toward Lulu",
+      "interaction": "Say it with Pip: my turn, then your turn!",
+      "art": {
+        "background": "garden",
+        "items": [
+          {
+            "type": "squirrel",
+            "x": 590,
+            "y": 835,
+            "scale": 1.3,
+            "facing": "right",
+            "pose": "wave"
+          },
+          {
+            "type": "turtle",
+            "x": 1330,
+            "y": 835,
+            "scale": 1.3,
+            "facing": "left",
+            "pose": "rest"
+          },
+          {
+            "type": "watering_can",
+            "x": 950,
+            "y": 835,
+            "scale": 1.3
+          }
+        ]
+      }
+    },
+    {
+      "narration": "Pip pours while Lulu counts. One, two, three, four, five. Waiting is a little hard, but counting helps.",
+      "on_screen": "Count while you wait",
+      "visual": "Pip waters the soil while Lulu counts on her toes",
+      "interaction": "Count to five with Lulu!",
+      "art": {
+        "background": "garden",
+        "items": [
+          {
+            "type": "soil",
+            "x": 960,
+            "y": 835
+          },
+          {
+            "type": "squirrel",
+            "x": 590,
+            "y": 835,
+            "scale": 1.3,
+            "facing": "right",
+            "pose": "pour",
+            "holding": "watering_can"
+          },
+          {
+            "type": "turtle",
+            "x": 1330,
+            "y": 835,
+            "scale": 1.3,
+            "facing": "left",
+            "pose": "count"
+          },
+          {
+            "type": "numbers",
+            "x": 960,
+            "y": 275
+          }
+        ]
+      }
+    },
+    {
+      "narration": "Your turn, says Pip, and he passes the can. Thank you, says Lulu. Now Pip counts. One, two, three, four, five.",
+      "on_screen": "Swap!",
+      "visual": "Pip hands the watering can to a smiling Lulu",
+      "interaction": "Pretend to pass a watering can to someone near you.",
+      "art": {
+        "background": "garden",
+        "items": [
+          {
+            "type": "soil",
+            "x": 960,
+            "y": 835
+          },
+          {
+            "type": "squirrel",
+            "x": 590,
+            "y": 835,
+            "scale": 1.3,
+            "facing": "right",
+            "pose": "count"
+          },
+          {
+            "type": "turtle",
+            "x": 1330,
+            "y": 835,
+            "scale": 1.3,
+            "facing": "left",
+            "pose": "pour",
+            "holding": "watering_can"
+          },
+          {
+            "type": "numbers",
+            "x": 960,
+            "y": 275
+          }
+        ]
+      }
+    },
+    {
+      "narration": "Day after day, they take turns. And one morning, up pops a little green sprout! We grew it together, they cheer.",
+      "on_screen": "We grew it together",
+      "visual": "The two friends admire a small green sprout with two leaves",
+      "interaction": "Curl up small like a seed, then slowly grow tall!",
+      "art": {
+        "background": "garden",
+        "items": [
+          {
+            "type": "soil",
+            "x": 960,
+            "y": 835
+          },
+          {
+            "type": "sprout",
+            "x": 960,
+            "y": 835,
+            "scale": 1.3
+          },
+          {
+            "type": "squirrel",
+            "x": 590,
+            "y": 835,
+            "scale": 1.3,
+            "facing": "right",
+            "pose": "cheer"
+          },
+          {
+            "type": "turtle",
+            "x": 1330,
+            "y": 835,
+            "scale": 1.3,
+            "facing": "left",
+            "pose": "cheer"
+          },
+          {
+            "type": "heart",
+            "x": 960,
+            "y": 400
+          }
+        ]
+      }
+    },
+    {
+      "narration": "When there is only one, we can take turns. My turn, then your turn. What will you share today?",
+      "on_screen": "What will you share today?",
+      "visual": "Pip and Lulu wave beside the sprout and the yellow watering can",
+      "interaction": "Choose one thing to take turns with, and ask a grown-up to play too.",
+      "art": {
+        "background": "garden",
+        "items": [
+          {
+            "type": "soil",
+            "x": 960,
+            "y": 835
+          },
+          {
+            "type": "sprout",
+            "x": 960,
+            "y": 835,
+            "scale": 1.3
+          },
+          {
+            "type": "squirrel",
+            "x": 590,
+            "y": 835,
+            "scale": 1.3,
+            "facing": "right",
+            "pose": "wave"
+          },
+          {
+            "type": "turtle",
+            "x": 1330,
+            "y": 835,
+            "scale": 1.3,
+            "facing": "left",
+            "pose": "wave"
+          },
+          {
+            "type": "watering_can",
+            "x": 1620,
+            "y": 835,
+            "scale": 1.3
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -13,6 +13,8 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
+from yt_animator.art import FPS, draw_frames, validate_art
+
 
 def _youtube_client(api_key: str) -> Any:
     try:
@@ -174,6 +176,8 @@ def _validate_draft(draft: Any) -> dict[str, Any]:
             raise ValueError(
                 f"Scene {index} must include narration, on_screen, visual, and interaction text."
             )
+        if "art" in scene:
+            validate_art(scene["art"], index)
     if not isinstance(draft.get("title"), str) or not draft["title"].strip():
         raise ValueError("The generated script must include a title.")
     if not isinstance(draft.get("learning_goal"), str) or not draft["learning_goal"].strip():
@@ -528,8 +532,16 @@ def _concat_escape(path: Path) -> str:
     return str(path.resolve()).replace("'", "'\\''")
 
 
-def render_video(*, draft: dict[str, Any], output_path: Path, voice: str) -> None:
+PROMPT_GAP = 0.6  # Seconds between the narration and the spoken activity.
+
+
+def render_video(
+    *, draft: dict[str, Any], output_path: Path, voice: str, pause: float = 3.0
+) -> None:
+    """Render a draft; ``pause`` is the quiet time in seconds after each spoken activity."""
     _validate_draft(draft)
+    if not 0 <= pause <= 30:
+        raise ValueError("Pause must be between 0 and 30 seconds.")
     ffmpeg = _require_executable("ffmpeg")
     ffprobe = _require_executable("ffprobe")
 
@@ -539,29 +551,50 @@ def render_video(*, draft: dict[str, Any], output_path: Path, voice: str) -> Non
         scene_clips: list[Path] = []
         total = len(draft["scenes"])
         for index, scene in enumerate(draft["scenes"], start=1):
-            image_path = workdir / f"scene-{index:03}.png"
             audio_path = workdir / f"scene-{index:03}.wav"
+            prompt_path = workdir / f"scene-{index:03}-prompt.wav"
             clip_path = workdir / f"scene-{index:03}.mp4"
-            _draw_scene(scene, index, total, image_path)
+            if "art" in scene:
+                frames_dir = workdir / f"scene-{index:03}"
+                draw_frames(scene, frames_dir)
+                video_input = [
+                    "-stream_loop", "-1", "-framerate", str(FPS),
+                    "-i", str(frames_dir / "frame-%03d.png"),
+                ]
+                video_filter = "fps=30,setsar=1,format=yuv420p"
+            else:
+                image_path = workdir / f"scene-{index:03}.png"
+                _draw_scene(scene, index, total, image_path)
+                video_input = ["-loop", "1", "-framerate", "30", "-i", str(image_path)]
+                video_filter = (
+                    "zoompan=z='min(zoom+0.0007,1.08)':d=1:s=1920x1080:fps=30,"
+                    "setsar=1,format=yuv420p"
+                )
             _synthesize(scene["narration"], voice, audio_path)
-            duration = _audio_duration(ffprobe, audio_path)
+            _synthesize(f"Try it! {scene['interaction'].strip()}", voice, prompt_path)
+            duration = (
+                _audio_duration(ffprobe, audio_path)
+                + PROMPT_GAP
+                + _audio_duration(ffprobe, prompt_path)
+                + pause
+            )
             command = [
                 ffmpeg,
                 "-y",
-                "-loop",
-                "1",
-                "-framerate",
-                "30",
-                "-i",
-                str(image_path),
+                *video_input,
                 "-i",
                 str(audio_path),
+                "-i",
+                str(prompt_path),
                 "-filter_complex",
-                "[0:v]zoompan=z='min(zoom+0.0007,1.08)':d=1:s=1920x1080:fps=30,format=yuv420p[v]",
+                (
+                    f"[0:v]{video_filter}[v];[1:a]apad=pad_dur={PROMPT_GAP}[story];"
+                    f"[story][2:a]concat=n=2:v=0:a=1,apad=pad_dur={pause}[a]"
+                ),
                 "-map",
                 "[v]",
                 "-map",
-                "1:a",
+                "[a]",
                 "-t",
                 f"{duration:.3f}",
                 "-c:v",

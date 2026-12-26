@@ -8,9 +8,9 @@ The source video's title and public view statistics are used only to discover
 topics. The generator is instructed not to reuse the source script, title,
 structure, characters, claims, or footage. Every draft is marked for human
 fact-checking. This project creates a local MP4; it does not upload or publish
-to YouTube. The current renderer makes animated typographic cards with
-synthetic narration; visual directions stay in the draft JSON for
-reference and are not drawn, and there is no full character animation.
+to YouTube. Scenes with an `art` block are drawn as simple looping
+cartoons; other scenes are animated typographic cards. Visual directions stay
+in the draft JSON for reference and are not drawn automatically.
 
 ## Requirements
 
@@ -93,6 +93,31 @@ The input can be one item from `outliers.json`, for example:
   "url": "https://www.youtube.com/watch?v=example"
 }
 ```
+
+## Illustrated scenes
+
+Drafts made by `generate` have no `art` blocks, so they render as text cards.
+Add one to a scene to illustrate it. See `examples/taking-turns.json`:
+
+```json
+"art": {
+  "background": "garden",
+  "items": [
+    {"type": "squirrel", "x": 590, "y": 835, "scale": 1.3, "pose": "wave"},
+    {"type": "turtle", "x": 1330, "y": 835, "scale": 1.3, "facing": "left",
+     "pose": "pour", "holding": "watering_can"}
+  ]
+}
+```
+
+- **Types:** `squirrel`, `turtle`, `watering_can`, `soil` (optional `"seed": true`),
+  `sprout`, `heart`, `numbers`
+- **Poses:** `rest`, `reach`, `hold`, `pour`, `count`, `wave`, `cheer`
+- `x` and `y` place an item's feet or base on a 1920x1080 frame. Items are drawn in order.
+
+The narrator reads each scene's "TRY IT" activity aloud, then the scene pauses
+for 3 seconds so children can do it. Change it with
+`--pause 5`, or use `--pause 0` for none.
 
 ## Notes
 

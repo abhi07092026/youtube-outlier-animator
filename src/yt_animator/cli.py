@@ -60,6 +60,12 @@ def build_parser() -> argparse.ArgumentParser:
     render.add_argument("--input", type=Path, default=Path("output/draft.json"))
     render.add_argument("--output", type=Path, default=Path("output/video.mp4"))
     render.add_argument("--voice", default=None, help="espeak voice name.")
+    render.add_argument(
+        "--pause",
+        type=float,
+        default=3.0,
+        help="Quiet seconds after each scene so children can try the activity.",
+    )
     return parser
 
 
@@ -120,7 +126,7 @@ def main() -> None:
         elif args.command == "render":
             draft = json.loads(args.input.read_text(encoding="utf-8"))
             voice = args.voice or os.getenv("TTS_VOICE", "en-us")
-            render_video(draft=draft, output_path=args.output, voice=voice)
+            render_video(draft=draft, output_path=args.output, voice=voice, pause=args.pause)
             print(f"Rendered video to {args.output}")
     except (KeyError, ValueError, RuntimeError, OSError, json.JSONDecodeError) as error:
         print(f"Error: {error}", file=sys.stderr)
