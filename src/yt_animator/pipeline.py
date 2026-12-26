@@ -440,8 +440,11 @@ def _draw_scene(scene: dict[str, str], index: int, total: int, image_path: Path)
 
     draw.ellipse((1400, -180, 2140, 560), fill="#263e6b")
     draw.ellipse((-260, 690, 480, 1430), fill="#1c5269")
-    draw.rounded_rectangle((116, 94, 510, 158), radius=28, fill="#38bdf8")
-    draw.text((145, 106), f"ANIMATED EXPLAINER  |  {index:02}/{total:02}", font=_font(28), fill="#071521")
+    badge_text = f"ANIMATED EXPLAINER  |  {index:02}/{total:02}"
+    badge_font = _font(28)
+    badge_right = draw.textbbox((145, 106), badge_text, font=badge_font)[2] + 29
+    draw.rounded_rectangle((116, 94, badge_right, 158), radius=28, fill="#38bdf8")
+    draw.text((145, 106), badge_text, font=badge_font, fill="#071521")
 
     title = scene["on_screen"].strip()
     title_font = _font(88)
@@ -482,12 +485,6 @@ def _draw_scene(scene: dict[str, str], index: int, total: int, image_path: Path)
         f"TRY IT: {scene['interaction'].strip()[:100]}",
         font=_font(23),
         fill="#fbbf24",
-    )
-    draw.text(
-        (138, 1025),
-        f"VISUAL: {scene['visual'].strip()[:100]}",
-        font=_font(23),
-        fill="#67e8d2",
     )
 
     image.save(image_path, format="PNG")

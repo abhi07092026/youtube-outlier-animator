@@ -9,8 +9,8 @@ topics. The generator is instructed not to reuse the source script, title,
 structure, characters, claims, or footage. Every draft is marked for human
 fact-checking. This project creates a local MP4; it does not upload or publish
 to YouTube. The current renderer makes animated typographic cards with
-synthetic narration; it displays visual directions as cues rather than
-generating full character animation.
+synthetic narration; visual directions stay in the draft JSON for
+reference and are not drawn, and there is no full character animation.
 
 ## Requirements
 
